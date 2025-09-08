@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyoğlu Profiterol - B2B Franchise & Toptan Satış Platformu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --amber-950: #451a03;
+            --amber-900: #78350f;
+            --amber-800: #92400e;
+            --amber-700: #b45309;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --amber-300: #fcd34d;
+            --amber-200: #fde68a;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+            --orange-500: #f97316;
+            --orange-400: #fb923c;
+            --yellow-400: #facc15;
+            --green-400: #4ade80;
+            --blue-400: #60a5fa;
+            --red-400: #f87171;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--amber-950) 0%, var(--amber-900) 50%, var(--amber-950) 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse { animation: pulse 3s ease-in-out infinite; }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+        .animate-spin { animation: spin 1s linear infinite; }
+
+        /* Background Effects */
+        .bg-effects {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .bg-circle-1 {
+            top: 80px;
+            left: 40px;
+            width: 288px;
+            height: 288px;
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .bg-circle-2 {
+            bottom: 80px;
+            right: 40px;
+            width: 384px;
+            height: 384px;
+            background: rgba(250, 204, 21, 0.1);
+            animation-delay: 2s;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            transition: all 0.5s ease;
+        }
+
+        nav.scrolled {
+            backdrop-filter: blur(12px);
+            background: rgba(69, 26, 3, 0.8);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--yellow-400), var(--orange-500));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            color: var(--amber-200);
+        }
+
+        .logo-badge {
+            font-size: 12px;
+            background: rgba(146, 64, 14, 0.5);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--amber-300);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(146, 64, 14, 0.3);
+            padding: 6px 12px;
+            border-radius: 9999px;
+            border: 1px solid rgba(217, 119, 6, 0.3);
+        }
+
+        .lang-selector select {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .lang-selector option {
+            background: var(--amber-900);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 16px 32px;
+            border-radius: 9999px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--orange-500), var(--amber-500));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(249, 115, 22, 0.5);
+        }
+
+        .btn-secondary {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Cards */
+        .card {
+            backdrop-filter: blur(12px);
+            background: linear-gradient(135deg, rgba(146, 64, 14, 0.2), rgba(120, 53, 15, 0.2));
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            border-color: rgba(217, 119, 6, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, var(--yellow-400), var(--orange-500));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: rgba(254, 243, 199, 0.8);
+            margin-bottom: 48px;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--amber-400);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--amber-200);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            color: var(--amber-200);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(146, 64, 14, 0.3);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--amber-400);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--amber-900), var(--amber-950));
+            border-radius: 24px;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            max-width: 640px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        /* Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Package Cards */
+        .package-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .package-card.selected {
+            border-color: var(--amber-400);
+        }
+
+        .package-stripe {
+            height: 8px;
+            background: linear-gradient(to right, var(--orange-600), var(--orange-700));
+        }
+
+        .package-stripe.gold {
+            background: linear-gradient(to right, var(--yellow-500), var(--amber-600));
+        }
+
+        .package-stripe.platinum {
+            background: linear-gradient(to right, #9ca3af, #6b7280);
+        }
+
+        /* Notifications */
+        .notifications {
+            background: linear-gradient(to right, rgba(146, 64, 14, 0.2), rgba(120, 53, 15, 0.2));
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            margin-bottom: 32px;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        /* Inventory Status */
+        .inventory-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(146, 64, 14, 0.3);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .inventory-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.3s;
+        }
+
+        .inventory-fill.critical {
+            background: var(--red-400);
+        }
+
+        .inventory-fill.low {
+            background: var(--yellow-400);
+        }
+
+        .inventory-fill.good {
+            background: var(--green-400);
+        }
+
+        /* Responsive */
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="bg-circle bg-circle-1 animate-pulse"></div>
+        <div class="bg-circle bg-circle-2 animate-pulse"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-text">Beyoğlu</span>
+                    <span class="logo-subtitle">Profiterol</span>
+                    <span class="logo-badge">B2B</span>
+                </div>
+
+                <div class="nav-links">
+                    <a href="#franchise">Franchise</a>
+                    <a href="#wholesale">Toptan Satış</a>
+                    <a href="#tracking">Bayi Takip</a>
+                    <a href="#about">Hakkımızda</a>
+                    <a href="#contact">İletişim</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="lang-selector">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <select id="langSelect">
+                            <option value="tr">TR</option>
+                            <option value="ar">AR</option>
+                            <option value="en">EN</option>
+                        </select>
+                    </div>
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div style="text-align: center; max-width: 1024px; margin: 0 auto;">
+                <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(146, 64, 14, 0.3); backdrop-filter: blur(4px); padding: 8px 16px; border-radius: 9999px; border: 1px solid rgba(217, 119, 6, 0.3); margin-bottom: 32px;">
+                    <span style="color: var(--amber-400);">⭐</span>
+                    <span style="font-size: 14px; color: var(--amber-200);">Türkiye'nin 1 Numaralı Profiterol Zinciri</span>
+                </div>
+
+                <h1 style="font-size: 72px; font-weight: bold; line-height: 1.2; margin-bottom: 24px;">
+                    <span style="background: linear-gradient(to right, var(--yellow-400), var(--orange-400), var(--orange-500)); -webkit-background-clip: text; background-clip: text; color: transparent;">
+                        Başarıya
+                    </span>
+                    <br>
+                    <span>Ortak Olun</span>
+                </h1>
+
+                <p style="font-size: 20px; color: rgba(254, 243, 199, 0.8); max-width: 768px; margin: 0 auto 32px;">
+                    33 şubemizle Türkiye genelinde büyümeye devam ediyoruz. Siz de Beyoğlu Profiterol ailesine katılın.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 16px; align-items: center; margin-bottom: 48px;">
+                    <div style="display: flex; gap: 16px;">
+                        <a href="#franchise" class="btn btn-primary">
+                            <span>🏢</span>
+                            <span>Franchise Başvurusu</span>
+                        </a>
+                        <a href="#wholesale" class="btn btn-secondary">
+                            <span>📦</span>
+                            <span>Toptan Sipariş</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">33</div>
+                        <div class="stat-label">Şube</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">+25%</div>
+                        <div class="stat-label">Yıllık Büyüme</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">₺2.5M</div>
+                        <div class="stat-label">Ortalama Ciro</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section>
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <h2 class="section-title">Neden Beyoğlu Profiterol?</h2>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card">
+                    <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                        <span style="font-size: 28px;">🛡️</span>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 8px;">Güçlü Marka</h3>
+                    <p style="color: rgba(254, 243, 199, 0.7);">30 yıllık tecrübe ve tanınırlık</p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                        <span style="font-size: 28px;">📞</span>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 8px;">Sürekli Destek</h3>
+                    <p style="color: rgba(254, 243, 199, 0.7);">7/24 operasyonel destek</p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                        <span style="font-size: 28px;">📚</span>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 8px;">Eğitim Programı</h3>
+                    <p style="color: rgba(254, 243, 199, 0.7);">Sertifikalı usta eğitimi</p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                        <span style="font-size: 28px;">📈</span>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 8px;">Pazarlama Desteği</h3>
+                    <p style="color: rgba(254, 243, 199, 0.7);">Ulusal kampanya desteği</p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                        <span style="font-size: 28px;">💰</span>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 8px;">Yüksek Karlılık</h3>
+                    <p style="color: rgba(254, 243, 199, 0.7);">%40'a varan kar marjı</p>
+                </div>
+
+                <div class="card">
+                    <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                        <span style="font-size: 28px;">🚀</span>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 8px;">Büyüme Fırsatı</h3>
+                    <p style="color: rgba(254, 243, 199, 0.7);">Hızla büyüyen sektör</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franchise Packages -->
+    <section id="franchise">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <h2 class="section-title">Franchise Paketleri</h2>
+                <p class="section-subtitle">Size uygun paketi seçin</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card package-card" onclick="selectPackage('bronze')">
+                    <div class="package-stripe"></div>
+                    <div style="padding: 32px;">
+                        <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">Bronz Paket</h3>
+                        <p style="color: rgba(254, 243, 199, 0.7); margin-bottom: 24px;">Küçük ölçekli işletmeler için</p>
+                        <div style="font-size: 32px; font-weight: bold; color: var(--amber-400); margin-bottom: 24px;">₺350.000</div>
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Temel eğitim programı</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">50m² minimum alan</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Standart ekipman seti</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">3 aylık destek</span>
+                            </li>
+                        </ul>
+                        <button class="btn btn-primary" style="width: 100%;">Başvur</button>
+                    </div>
+                </div>
+
+                <div class="card package-card" onclick="selectPackage('gold')">
+                    <div class="package-stripe gold"></div>
+                    <div style="padding: 32px;">
+                        <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">Altın Paket</h3>
+                        <p style="color: rgba(254, 243, 199, 0.7); margin-bottom: 24px;">Orta ölçekli işletmeler için</p>
+                        <div style="font-size: 32px; font-weight: bold; color: var(--amber-400); margin-bottom: 24px;">₺500.000</div>
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Kapsamlı eğitim programı</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">75m² minimum alan</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Premium ekipman seti</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">6 aylık destek</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Pazarlama desteği</span>
+                            </li>
+                        </ul>
+                        <button class="btn btn-primary" style="width: 100%;">Başvur</button>
+                    </div>
+                </div>
+
+                <div class="card package-card" onclick="selectPackage('platinum')">
+                    <div class="package-stripe platinum"></div>
+                    <div style="padding: 32px;">
+                        <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">Platin Paket</h3>
+                        <p style="color: rgba(254, 243, 199, 0.7); margin-bottom: 24px;">Büyük ölçekli işletmeler için</p>
+                        <div style="font-size: 32px; font-weight: bold; color: var(--amber-400); margin-bottom: 24px;">₺750.000</div>
+                        <ul style="list-style: none; margin-bottom: 32px;">
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">VIP eğitim programı</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">100m² minimum alan</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Komple ekipman kurulumu</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">12 aylık destek</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Full pazarlama desteği</span>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--green-400);">✓</span>
+                                <span style="color: rgba(254, 243, 199, 0.8);">Özel danışmanlık</span>
+                            </li>
+                        </ul>
+                        <button class="btn btn-primary" style="width: 100%;">Başvur</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wholesale Section -->
+    <section id="wholesale">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <h2 class="section-title">Toptan Sipariş</h2>
+                <p class="section-subtitle">Restoranlar, kafeler ve etkinlikler için</p>
+            </div>
+
+            <div style="max-width: 1024px; margin: 0 auto;">
+                <div class="card">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                        <div>
+                            <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 24px;">Ürün Seçimi</h3>
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <div style="padding: 16px; background: rgba(146, 64, 14, 0.3); border-radius: 12px; border: 1px solid rgba(217, 119, 6, 0.3);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <h4 style="font-weight: 600;">Klasik Profiterol</h4>
+                                        <span style="color: var(--amber-400);">₺450/kg</span>
+                                    </div>
+                                    <div style="font-size: 14px; color: rgba(254, 243, 199, 0.6);">Minimum Sipariş: 10 kg</div>
+                                </div>
+
+                                <div style="padding: 16px; background: rgba(146, 64, 14, 0.3); border-radius: 12px; border: 1px solid rgba(217, 119, 6, 0.3);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <h4 style="font-weight: 600;">Premium Bitter</h4>
+                                        <span style="color: var(--amber-400);">₺550/kg</span>
+                                    </div>
+                                    <div style="font-size: 14px; color: rgba(254, 243, 199, 0.6);">Minimum Sipariş: 10 kg</div>
+                                </div>
+
+                                <div style="padding: 16px; background: rgba(146, 64, 14, 0.3); border-radius: 12px; border: 1px solid rgba(217, 119, 6, 0.3);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <h4 style="font-weight: 600;">Antep Fıstıklı</h4>
+                                        <span style="color: var(--amber-400);">₺650/kg</span>
+                                    </div>
+                                    <div style="font-size: 14px; color: rgba(254, 243, 199, 0.6);">Minimum Sipariş: 10 kg</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 24px;">
+                                <label class="form-label">Miktar (kg)</label>
+                                <input type="number" class="form-input" id="wholesaleQty" value="10" min="10">
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 24px;">Toptan Avantajları</h3>
+                            <ul style="list-style: none; margin-bottom: 32px;">
+                                <li style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                        <span style="color: white;">✓</span>
+                                    </div>
+                                    <span>Aynı gün teslimat</span>
+                                </li>
+                                <li style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                        <span style="color: white;">✓</span>
+                                    </div>
+                                    <span>Özel fiyatlandırma</span>
+                                </li>
+                                <li style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                        <span style="color: white;">✓</span>
+                                    </div>
+                                    <span>Soğuk zincir garanti</span>
+                                </li>
+                                <li style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--orange-500), var(--amber-500)); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                        <span style="color: white;">✓</span>
+                                    </div>
+                                    <span>Esnek ödeme seçenekleri</span>
+                                </li>
+                            </ul>
+
+                            <div style="background: rgba(146, 64, 14, 0.3); padding: 24px; border-radius: 12px; border: 1px solid rgba(217, 119, 6, 0.3);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                                    <span style="color: var(--amber-200);">Toplam</span>
+                                    <span style="font-size: 32px; font-weight: bold;" id="totalPrice">₺4.500</span>
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%;">
+                                    <span>🚚</span>
+                                    <span>Sipariş Ver</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franchise Tracking -->
+    <section id="tracking">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <h2 class="section-title">Bayi Performans Takibi</h2>
+                <p class="section-subtitle">Tüm şubelerinizi tek panelden yönetin</p>
+            </div>
+
+            <!-- Notifications -->
+            <div class="notifications">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span>🔔</span>
+                        <span style="font-size: 14px; font-weight: 500;">Son Bildirimler</span>
+                    </div>
+                    <div style="display: flex; gap: 24px; overflow-x: auto;">
+                        <div class="notification-item">
+                            <span style="color: var(--yellow-400);">⚠️</span>
+                            <span style="color: rgba(254, 243, 199, 0.7);">Kadıköy şubesi: Klasik profiterol stoku kritik seviyede</span>
+                            <span style="color: rgba(254, 243, 199, 0.5); font-size: 12px;">5 dk önce</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metrics -->
+            <div class="grid grid-4" style="margin-bottom: 48px;">
+                <div class="card" style="padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="color: var(--amber-200);">Günlük Satış</span>
+                        <span style="color: var(--green-400);">📈</span>
+                    </div>
+                    <div style="font-size: 24px; font-weight: bold;">₺156.000</div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                        <div style="width: 8px; height: 8px; background: var(--green-400); border-radius: 50%; animation: pulse 3s ease-in-out infinite;"></div>
+                        <span style="font-size: 12px; color: rgba(254, 243, 199, 0.5);">Canlı Veri</span>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="color: var(--amber-200);">Aylık Büyüme</span>
+                        <span style="color: var(--amber-400);">📊</span>
+                    </div>
+                    <div style="font-size: 24px; font-weight: bold;">+18.5%</div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                        <div style="width: 8px; height: 8px; background: var(--green-400); border-radius: 50%; animation: pulse 3s ease-in-out infinite;"></div>
+                        <span style="font-size: 12px; color: rgba(254, 243, 199, 0.5);">Canlı Veri</span>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="color: var(--amber-200);">Stok Durumu</span>
+                        <span style="color: var(--blue-400);">📦</span>
+                    </div>
+                    <div style="font-size: 24px; font-weight: bold;">94%</div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                        <div style="width: 8px; height: 8px; background: var(--green-400); border-radius: 50%; animation: pulse 3s ease-in-out infinite;"></div>
+                        <span style="font-size: 12px; color: rgba(254, 243, 199, 0.5);">Canlı Veri</span>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="color: var(--amber-200);">Müşteri Memnuniyeti</span>
+                        <span style="color: var(--yellow-400);">⭐</span>
+                    </div>
+                    <div style="font-size: 24px; font-weight: bold;">4.8/5</div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                        <div style="width: 8px; height: 8px; background: var(--green-400); border-radius: 50%; animation: pulse 3s ease-in-out infinite;"></div>
+                        <span style="font-size: 12px; color: rgba(254, 243, 199, 0.5);">Canlı Veri</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branch Table -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="padding: 24px; border-bottom: 1px solid rgba(217, 119, 6, 0.2); display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="font-size: 20px; font-weight: bold;">Şubeler</h3>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <span style="font-size: 14px; color: rgba(254, 243, 199, 0.5);">Son güncelleme: 2 dk önce</span>
+                        <button style="padding: 8px; background: rgba(146, 64, 14, 0.3); border-radius: 8px; border: none; color: white; cursor: pointer;">
+                            <span id="refreshIcon">🔄</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="branchList">
+                    <!-- Branch items will be inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-3" style="margin-top: 32px;">
+                <div class="card" style="padding: 24px;">
+                    <h4 style="font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: var(--amber-400);">📊</span>
+                        <span>Otomatik Raporlama</span>
+                    </h4>
+                    <p style="font-size: 14px; color: rgba(254, 243, 199, 0.7); margin-bottom: 16px;">Günlük, haftalık ve aylık raporlarınız otomatik olarak hazırlanır</p>
+                    <a href="#" style="color: var(--amber-400); text-decoration: none;">Rapor Ayarları →</a>
+                </div>
+
+                <div class="card" style="padding: 24px;">
+                    <h4 style="font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: var(--amber-400);">🗄️</span>
+                        <span>POS Entegrasyonu</span>
+                    </h4>
+                    <p style="font-size: 14px; color: rgba(254, 243, 199, 0.7); margin-bottom: 16px;">Tüm satış verileriniz anlık olarak senkronize edilir</p>
+                    <a href="#" style="color: var(--amber-400); text-decoration: none;">Entegrasyon Ayarları →</a>
+                </div>
+
+                <div class="card" style="padding: 24px;">
+                    <h4 style="font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: var(--amber-400);">⚠️</span>
+                        <span>Akıllı Uyarılar</span>
+                    </h4>
+                    <p style="font-size: 14px; color: rgba(254, 243, 199, 0.7); margin-bottom: 16px;">Stok ve satış uyarıları otomatik olarak gönderilir</p>
+                    <a href="#" style="color: var(--amber-400); text-decoration: none;">Uyarı Ayarları →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section style="background: linear-gradient(135deg, rgba(120, 53, 15, 0.5), rgba(69, 26, 3, 0.5));">
+        <div class="container">
+            <div style="max-width: 640px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 48px;">
+                    <h2 class="section-title">Franchise Başvuru Formu</h2>
+                </div>
+
+                <form class="card" onsubmit="handleSubmit(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+                        <div class="form-group">
+                            <label class="form-label">Ad Soyad</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Telefon</label>
+                            <input type="tel" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+                        <div class="form-group">
+                            <label class="form-label">E-posta</label>
+                            <input type="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Şehir</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mesajınız</label>
+                        <textarea class="form-input" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Başvuruyu Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="backdrop-filter: blur(12px); background: rgba(69, 26, 3, 0.5); border-top: 1px solid rgba(146, 64, 14, 0.3); padding: 48px 0;">
+        <div class="container" style="text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; background: linear-gradient(to right, var(--yellow-400), var(--orange-500)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 16px;">
+                Beyoğlu Profiterol B2B
+            </div>
+            <p style="color: rgba(254, 243, 199, 0.7); margin-bottom: 24px;">Franchise ve Toptan Satış Çözümleri</p>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 16px; color: rgba(254, 243, 199, 0.6);">
+                <span>📞</span>
+                <span>0212 123 45 67</span>
+                <span>•</span>
+                <span>franchise@beyogluprofiterol.com</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inventory Modal -->
+    <div id="inventoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size: 24px; font-weight: bold;">Stok Durumu</h3>
+                <button onclick="closeModal()" style="padding: 8px; background: none; border: none; color: white; cursor: pointer; font-size: 24px;">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll effect for navigation
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Branch data
+        const branches = [
+            {
+                name: 'Beyoğlu',
+                dailySales: '₺45.000',
+                growth: '+12%',
+                orders: 156,
+                avgOrder: '₺288',
+                satisfaction: 4.9,
+                posStatus: 'connected',
+                inventory: {
+                    classic: { current: 45, min: 20, status: 'good' },
+                    premium: { current: 30, min: 15, status: 'good' },
+                    pistachio: { current: 12, min: 10, status: 'low' }
+                }
+            },
+            {
+                name: 'Kadıköy',
+                dailySales: '₺38.000',
+                growth: '+8%',
+                orders: 132,
+                avgOrder: '₺287',
+                satisfaction: 4.8,
+                posStatus: 'connected',
+                inventory: {
+                    classic: { current: 8, min: 20, status: 'critical' },
+                    premium: { current: 25, min: 15, status: 'good' },
+                    pistachio: { current: 18, min: 10, status: 'good' }
+                }
+            },
+            {
+                name: 'Beşiktaş',
+                dailySales: '₺42.000',
+                growth: '+15%',
+                orders: 145,
+                avgOrder: '₺289',
+                satisfaction: 4.9,
+                posStatus: 'connected',
+                inventory: {
+                    classic: { current: 38, min: 20, status: 'good' },
+                    premium: { current: 28, min: 15, status: 'good' },
+                    pistachio: { current: 22, min: 10, status: 'good' }
+                }
+            },
+            {
+                name: 'Ataşehir',
+                dailySales: '₺35.000',
+                growth: '+10%',
+                orders: 118,
+                avgOrder: '₺296',
+                satisfaction: 4.7,
+                posStatus: 'disconnected',
+                inventory: {
+                    classic: { current: 15, min: 20, status: 'low' },
+                    premium: { current: 20, min: 15, status: 'good' },
+                    pistachio: { current: 8, min: 10, status: 'low' }
+                }
+            }
+        ];
+
+        // Render branch list
+        function renderBranches() {
+            const branchList = document.getElementById('branchList');
+            branchList.innerHTML = branches.map((branch, idx) => `
+                <div style="padding: 24px; ${idx < branches.length - 1 ? 'border-bottom: 1px solid rgba(217, 119, 6, 0.2);' : ''} transition: background 0.3s;" onmouseover="this.style.background='rgba(146, 64, 14, 0.1)'" onmouseout="this.style.background='transparent'">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                                <h4 style="font-size: 18px; font-weight: 600;">${branch.name}</h4>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span style="color: ${branch.posStatus === 'connected' ? 'var(--green-400)' : 'var(--red-400)'};">📡</span>
+                                    <span style="font-size: 12px; color: rgba(254, 243, 199, 0.5);">POS Durumu: ${branch.posStatus === 'connected' ? 'Bağlı' : 'Bağlı Değil'}</span>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; font-size: 14px;">
+                                <div>
+                                    <span style="color: var(--amber-200);">Günlük Satış</span>
+                                    <div style="font-weight: 600;">${branch.dailySales}</div>
+                                </div>
+                                <div>
+                                    <span style="color: var(--amber-200);">Büyüme</span>
+                                    <div style="font-weight: 600; color: var(--green-400);">${branch.growth}</div>
+                                </div>
+                                <div>
+                                    <span style="color: var(--amber-200);">Sipariş Sayısı</span>
+                                    <div style="font-weight: 600;">${branch.orders}</div>
+                                </div>
+                                <div>
+                                    <span style="color: var(--amber-200);">Ort. Sipariş</span>
+                                    <div style="font-weight: 600;">${branch.avgOrder}</div>
+                                </div>
+                                <div>
+                                    <span style="color: var(--amber-200);">Memnuniyet</span>
+                                    <div style="font-weight: 600; display: flex; align-items: center;">
+                                        <span style="color: var(--yellow-400); margin-right: 4px;">⭐</span>
+                                        ${branch.satisfaction}
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 12px; display: flex; gap: 16px;">
+                                <button onclick="showInventory(${idx})" style="color: var(--amber-400); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                    <span>📦</span>
+                                    <span>Stok Detayları</span>
+                                </button>
+                                <button style="color: var(--amber-400); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                    <span>⬇️</span>
+                                    <span>Rapor İndir</span>
+                                </button>
+                                <button style="color: var(--amber-400); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                    <span>⚙️</span>
+                                    <span>Ayarlar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show inventory modal
+        function showInventory(branchIdx) {
+            const branch = branches[branchIdx];
+            const modal = document.getElementById('inventoryModal');
+            const modalBody = document.getElementById('modalBody');
+
+            modalBody.innerHTML = `
+                <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 24px;">${branch.name} - Stok Durumu</h3>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    ${Object.entries(branch.inventory).map(([product, data]) => `
+                        <div style="background: rgba(146, 64, 14, 0.2); padding: 16px; border-radius: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <h4 style="font-weight: 600; text-transform: capitalize;">${product === 'classic' ? 'Klasik Profiterol' : product === 'premium' ? 'Premium Bitter' : 'Antep Fıstıklı'}</h4>
+                                <span style="padding: 4px 12px; border-radius: 9999px; font-size: 14px; background: ${
+                                    data.status === 'critical' ? 'rgba(248, 113, 113, 0.2)' :
+                                    data.status === 'low' ? 'rgba(250, 204, 21, 0.2)' :
+                                    'rgba(74, 222, 128, 0.2)'
+                                }; color: ${
+                                    data.status === 'critical' ? 'var(--red-400)' :
+                                    data.status === 'low' ? 'var(--yellow-400)' :
+                                    'var(--green-400)'
+                                };">
+                                    ${data.status === 'critical' ? 'Kritik' : data.status === 'low' ? 'Düşük' : 'İyi'}
+                                </span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 14px;">
+                                <div>
+                                    <span style="color: var(--amber-200);">Mevcut Stok</span>
+                                    <div style="font-size: 18px; font-weight: 600;">${data.current} kg</div>
+                                </div>
+                                <div>
+                                    <span style="color: var(--amber-200);">Minimum Stok</span>
+                                    <div style="font-size: 18px; font-weight: 600;">${data.min} kg</div>
+                                </div>
+                            </div>
+                            <div class="inventory-bar">
+                                <div class="inventory-fill ${data.status}" style="width: ${(data.current / (data.min * 2)) * 100}%"></div>
+                            </div>
+                            ${(data.status === 'critical' || data.status === 'low') ? `
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 12px; padding: 8px 16px; font-size: 14px;">
+                                    Hemen Sipariş Ver
+                                </button>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('inventoryModal').classList.remove('active');
+        }
+
+        // Wholesale calculator
+        document.getElementById('wholesaleQty').addEventListener('input', function() {
+            const qty = parseInt(this.value) || 10;
+            const pricePerKg = 450; // Classic profiterol price
+            const total = qty * pricePerKg;
+            document.getElementById('totalPrice').textContent = `₺${total.toLocaleString('tr-TR')}`;
+        });
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Başvurunuz alındı! En kısa sürede sizinle iletişime geçeceğiz.');
+            e.target.reset();
+        }
+
+        // Refresh button animation
+        document.querySelector('#refreshIcon').parentElement.addEventListener('click', function() {
+            const icon = document.getElementById('refreshIcon');
+            icon.classList.add('animate-spin');
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+            }, 1000);
+        });
+
+        // Initialize branch list
+        renderBranches();
+
+        // Simulate live data updates
+        setInterval(() => {
+            const salesElement = document.querySelector('.stat-value');
+            if (salesElement && salesElement.textContent.includes('₺')) {
+                const currentValue = parseInt(salesElement.textContent.replace(/[₺.]/g, ''));
+                const newValue = currentValue + Math.floor(Math.random() * 500 + 100);
+                salesElement.textContent = `₺${newValue.toLocaleString('tr-TR')}`;
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
